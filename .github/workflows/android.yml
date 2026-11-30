@@ -5,11 +5,6 @@ jobs:
     runs-on: ubuntu-22.04
     steps:
       - uses: actions/checkout@v4
-      - uses: actions/checkout@v4
-        with:
-          repository: LineageOS/android_external_javia
-          ref: cm-11.0
-          path: javia
       - uses: actions/setup-java@v4
         with:
           distribution: 'temurin'
@@ -19,7 +14,8 @@ jobs:
           gradle-version: '7.2'
           cache-disabled: true
       - run: |
-          cp -r javia/src/org src/
+          git clone --depth 1 -b donut-release https://googlesource.com /tmp/javia
+          cp -r /tmp/javia/src/org src/
           python3 -c '
           import glob, re
           for path in glob.glob("res/**/*.xml", recursive=True) + ["AndroidManifest.xml"]:
