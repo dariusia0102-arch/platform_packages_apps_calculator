@@ -16,8 +16,8 @@ jobs:
       - run: |
           python3 -c '
           import glob, re, subprocess, shutil
-          url = "https://" + "android.googlesource.com" + "/platform/external/javia/arity"
-          subprocess.run(["git", "clone", "--depth", "1", "-b", "donut-release", url, "/tmp/javia"], check=True)
+          url = "https://" + "github.com" + "/LineageOS/android_external_javia.git"
+          subprocess.run(["git", "clone", "--depth", "1", url, "/tmp/javia"], check=True)
           shutil.copytree("/tmp/javia/src/org", "src/org", dirs_exist_ok=True)
           for path in glob.glob("res/**/*.xml", recursive=True) + ["AndroidManifest.xml"]:
               with open(path, "r") as f:
