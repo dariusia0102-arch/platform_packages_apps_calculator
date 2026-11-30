@@ -12,13 +12,14 @@ allprojects {
     repositories {
         google()
         mavenCentral()
+        maven { url 'https://jitpack.io' }
     }
 }
 
 apply plugin: 'com.android.application'
 
 dependencies {
-    implementation 'net.sourceforge.javia:arity:2.1.7'
+    implementation 'com.github.javia:arity:2.1.7'
 }
 
 android {
