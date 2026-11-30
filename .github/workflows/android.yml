@@ -7,7 +7,8 @@ jobs:
       - uses: actions/checkout@v4
       - uses: actions/checkout@v4
         with:
-          repository: aosp-mirror/platform_external_javia
+          repository: LineageOS/android_external_javia
+          ref: cm-11.0
           path: javia
       - uses: actions/setup-java@v4
         with:
