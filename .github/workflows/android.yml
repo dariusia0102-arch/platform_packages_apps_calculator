@@ -35,9 +35,7 @@ jobs:
                   f.write(code)
           '
       - run: yes | $ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager --licenses || true
-      - run: |
-          set -o pipefail
-          gradle assembleDebug --console=plain 2>&1 | grep -E "ERROR:|error:|FAILED|What went wrong:|Could not|Execution failed" -A 4
+      - run: gradle assembleDebug --console=plain
       - uses: actions/upload-artifact@v4
         with:
           name: aosp-calculator-apk
