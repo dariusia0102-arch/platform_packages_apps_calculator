@@ -16,10 +16,11 @@ jobs:
       - run: |
           python3 -c '
           import glob, re
-          for path in glob.glob("res/**/*.xml", recursive=True):
+          for path in glob.glob("res/**/*.xml", recursive=True) + ["AndroidManifest.xml"]:
               with open(path, "r") as f:
                   xml = f.read()
               xml = xml.replace("@*android:", "@android:")
+              xml = re.sub(r"\s*android:sharedUserId=\"[^\"]+\"", "", xml)
               with open(path, "w") as f:
                   f.write(xml)
           for path in glob.glob("src/**/*.java", recursive=True):
@@ -32,7 +33,7 @@ jobs:
                   f.write(code)
           '
       - run: yes | $ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager --licenses || true
-      - run: gradle assembleDebug --console=plain
+      - run: gradle assembleDebug --console=plain 2>&1 | grep -E "ERROR:|error:|FAILED|What went wrong:" -A 4
       - uses: actions/upload-artifact@v4
         with:
           name: aosp-calculator-apk
