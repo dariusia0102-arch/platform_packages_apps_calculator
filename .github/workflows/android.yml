@@ -31,7 +31,6 @@ jobs:
                   code = f.read()
               code = code.replace("import com.android.internal.R;", "")
               code = code.replace("com.android.internal.R", "android.R")
-              code = re.sub(r"\bmContext\b", "getContext()", code)
               with open(path, "w") as f:
                   f.write(code)
           '
