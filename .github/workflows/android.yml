@@ -14,10 +14,11 @@ jobs:
           gradle-version: '7.2'
           cache-disabled: true
       - run: |
-          git clone --depth 1 -b donut-release https://googlesource.com /tmp/javia
-          cp -r /tmp/javia/src/org src/
           python3 -c '
-          import glob, re
+          import glob, re, subprocess, shutil
+          url = "https://" + "android.googlesource.com" + "/platform/external/javia"
+          subprocess.run(["git", "clone", "--depth", "1", "-b", "donut-release", url, "/tmp/javia"], check=True)
+          shutil.copytree("/tmp/javia/src/org", "src/org", dirs_exist_ok=True)
           for path in glob.glob("res/**/*.xml", recursive=True) + ["AndroidManifest.xml"]:
               with open(path, "r") as f:
                   xml = f.read()
